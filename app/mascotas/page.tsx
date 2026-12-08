@@ -9,7 +9,6 @@ const FOTO = "https://placehold.co/600x600/EEE5C2/1B475D?text=Petly";
 export default function Catalogo() {
   const [mascotas, setMascotas] = useState<Mascota[]>([]);
   const [cargando, setCargando] = useState(true);
-  const [busqueda, setBusqueda] = useState("");
   const [especie, setEspecie] = useState("todas");
 
   useEffect(() => {
@@ -24,14 +23,12 @@ export default function Catalogo() {
   }, []);
 
   const filtradas = mascotas.filter(
-    (m) =>
-      (especie === "todas" || m.especie === especie) &&
-      m.nombre.toLowerCase().includes(busqueda.toLowerCase())
+    (m) => especie === "todas" || m.especie === especie
   );
 
   return (
     <section className="mx-auto max-w-6xl px-5 py-12">
-      <div className="mb-8 rounded-3xl border border-[#8EBD9D]/60 bg-[#EEE5C2] p-6 md:p-8">
+            <div className="mb-8">
         <span className="inline-block rounded-full bg-[#FAD564] px-3.5 py-1 text-xs font-bold text-[#1B475D]">
           Catálogo Petly
         </span>
@@ -42,23 +39,15 @@ export default function Catalogo() {
           Explora a quienes están listos para conocerte y entra a su ficha para iniciar tu solicitud.
         </p>
 
-        <div className="mt-6 flex flex-wrap gap-3">
-          <input
-            className="min-w-[220px] flex-1 rounded-full border-2 border-[#1B475D] bg-white px-5 py-2.5 text-[#1B475D] placeholder:text-[#1B475D]/55 focus:outline-none focus:ring-2 focus:ring-[#8EBD9D]"
-            placeholder="🔍 Buscar por nombre..."
-            value={busqueda}
-            onChange={(e) => setBusqueda(e.target.value)}
-          />
-          <select
-            className="rounded-full border-2 border-[#1B475D] bg-white px-5 py-2.5 font-semibold text-[#1B475D] focus:outline-none focus:ring-2 focus:ring-[#8EBD9D]"
-            value={especie}
-            onChange={(e) => setEspecie(e.target.value)}
-          >
-            <option value="todas">Todas las especies</option>
-            <option value="perro">Perros</option>
-            <option value="gato">Gatos</option>
-          </select>
-        </div>
+        <select
+          className="mt-6 rounded-full border-2 border-[#1B475D] bg-white px-5 py-2.5 font-semibold text-[#1B475D] focus:outline-none focus:ring-2 focus:ring-[#8EBD9D]"
+          value={especie}
+          onChange={(e) => setEspecie(e.target.value)}
+        >
+          <option value="todas">Todas las especies</option>
+          <option value="perro">Perros</option>
+          <option value="gato">Gatos</option>
+        </select>
       </div>
 
       {cargando ? (
