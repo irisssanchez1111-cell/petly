@@ -110,16 +110,6 @@ export default function Admin() {
     cargar();
   }
 
-  const disponibles = mascotas.filter((m) => m.disponible).length;
-  const stats: [string, number][] = [
-    ["Registradas", mascotas.length],
-    ["Disponibles", disponibles],
-    ["Adoptadas", mascotas.length - disponibles],
-    ["Perros", mascotas.filter((m) => m.especie === "perro").length],
-    ["Gatos", mascotas.filter((m) => m.especie === "gato").length],
-    ["Solicitudes pendientes", pendientes],
-  ];
-
   const campo = "rounded-full border-2 border-[#12372a] bg-white px-4 py-2";
   const boton = "rounded-full px-3 py-1 text-sm font-bold";
 
@@ -132,15 +122,6 @@ export default function Admin() {
             Solicitudes ({pendientes})
           </Link>
         </div>
-      </div>
-
-      <div className="mb-8 grid grid-cols-2 gap-3 md:grid-cols-6">
-        {stats.map(([titulo, valor]) => (
-          <div key={titulo} className="rounded-2xl bg-[#e3f4e6] p-4">
-            <p className="text-3xl font-bold">{valor}</p>
-            <p className="text-xs">{titulo}</p>
-          </div>
-        ))}
       </div>
 
       <form onSubmit={guardar} className="mb-8 rounded-3xl border-2 border-[#c4e6dc] bg-white p-5">
