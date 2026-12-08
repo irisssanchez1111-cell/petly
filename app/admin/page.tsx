@@ -1,9 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { supabase } from "../../lib/supabase";
-import { useAdmin } from "../../lib/useAdmin";
 import type { Mascota } from "../../lib/types";
 
 type Datos = Omit<Mascota, "id" | "created_at" | "foto_url">;
@@ -20,8 +18,6 @@ const NUEVA: Datos = {
 };
 
 export default function Admin() {
-  const listo = useAdmin();
-  const router = useRouter();
   const [mascotas, setMascotas] = useState<Mascota[]>([]);
   const [pendientes, setPendientes] = useState(0);
   const [form, setForm] = useState<Datos>(NUEVA);
@@ -44,8 +40,8 @@ export default function Admin() {
   }
 
   useEffect(() => {
-    if (listo) cargar();
-  }, [listo]);
+    cargar();
+  }, []);
 
   const cambiar = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
@@ -114,13 +110,6 @@ export default function Admin() {
     cargar();
   }
 
-  async function salir() {
-    await supabase.auth.signOut();
-    router.replace("/admin/login");
-  }
-
-  if (!listo) return <p className="mx-auto max-w-5xl px-4 py-10">Verificando sesión...</p>;
-
   const disponibles = mascotas.filter((m) => m.disponible).length;
   const stats: [string, number][] = [
     ["Registradas", mascotas.length],
@@ -142,9 +131,6 @@ export default function Admin() {
           <Link href="/admin/solicitudes" className="rounded-full bg-[#b9b0f8] px-4 py-2 text-sm font-bold">
             Solicitudes ({pendientes})
           </Link>
-          <button onClick={salir} className="rounded-full bg-[#12372a] px-4 py-2 text-sm font-bold text-white">
-            Cerrar sesión
-          </button>
         </div>
       </div>
 

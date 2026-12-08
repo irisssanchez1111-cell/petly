@@ -2,11 +2,9 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { supabase } from "../../../lib/supabase";
-import { useAdmin } from "../../../lib/useAdmin";
 import type { Solicitud } from "../../../lib/types";
 
 export default function Solicitudes() {
-  const listo = useAdmin();
   const [items, setItems] = useState<Solicitud[]>([]);
   const [filtro, setFiltro] = useState("pendiente");
 
@@ -20,8 +18,8 @@ export default function Solicitudes() {
   }
 
   useEffect(() => {
-    if (listo) cargar();
-  }, [listo]);
+    cargar();
+  }, []);
 
   async function cambiarEstado(s: Solicitud, estado: string) {
     await supabase.from("solicitudes").update({ estado }).eq("id", s.id);
@@ -31,8 +29,6 @@ export default function Solicitudes() {
     }
     cargar();
   }
-
-  if (!listo) return <p className="mx-auto max-w-5xl px-4 py-10">Verificando sesión...</p>;
 
   const visibles = items.filter((s) => filtro === "todas" || s.estado === filtro);
   const colores: Record<string, string> = {
