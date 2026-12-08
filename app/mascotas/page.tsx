@@ -9,7 +9,6 @@ const FOTO = "https://placehold.co/600x600/EEE5C2/1B475D?text=Petly";
 export default function Catalogo() {
   const [mascotas, setMascotas] = useState<Mascota[]>([]);
   const [cargando, setCargando] = useState(true);
-  const [especie, setEspecie] = useState("todas");
 
   useEffect(() => {
     supabase
@@ -22,13 +21,9 @@ export default function Catalogo() {
       });
   }, []);
 
-  const filtradas = mascotas.filter(
-    (m) => especie === "todas" || m.especie === especie
-  );
-
   return (
     <section className="mx-auto max-w-6xl px-5 py-12">
-            <div className="mb-8">
+      <div className="mb-8">
         <span className="inline-block rounded-full bg-[#FAD564] px-3.5 py-1 text-xs font-bold text-[#1B475D]">
           Catálogo Petly
         </span>
@@ -38,29 +33,19 @@ export default function Catalogo() {
         <p className="mt-2 max-w-2xl text-sm text-[#1B475D]/85 md:text-base">
           Explora a quienes están listos para conocerte y entra a su ficha para iniciar tu solicitud.
         </p>
-
-        <select
-          className="mt-6 rounded-full border-2 border-[#1B475D] bg-white px-5 py-2.5 font-semibold text-[#1B475D] focus:outline-none focus:ring-2 focus:ring-[#8EBD9D]"
-          value={especie}
-          onChange={(e) => setEspecie(e.target.value)}
-        >
-          <option value="todas">Todas las especies</option>
-          <option value="perro">Perros</option>
-          <option value="gato">Gatos</option>
-        </select>
       </div>
 
       {cargando ? (
         <p className="rounded-2xl bg-[#EEE5C2]/60 p-6 font-semibold text-[#1B475D]">
           Cargando mascotas...
         </p>
-      ) : filtradas.length === 0 ? (
+      ) : mascotas.length === 0 ? (
         <p className="rounded-2xl bg-[#EEE5C2]/60 p-6 font-semibold text-[#1B475D]">
-          No se encontraron mascotas con ese filtro.
+          No hay mascotas registradas por el momento.
         </p>
       ) : (
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {filtradas.map((m) => (
+          {mascotas.map((m) => (
             <Link
               key={m.id}
               href={`/mascotas/${m.id}`}

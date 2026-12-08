@@ -6,7 +6,6 @@ import type { Solicitud } from "../../../lib/types";
 
 export default function Solicitudes() {
   const [items, setItems] = useState<Solicitud[]>([]);
-  const [filtro, setFiltro] = useState("pendiente");
 
   async function cargar() {
     const { data, error } = await supabase
@@ -30,7 +29,6 @@ export default function Solicitudes() {
     cargar();
   }
 
-  const visibles = items.filter((s) => filtro === "todas" || s.estado === filtro);
   const colores: Record<string, string> = {
     pendiente: "bg-yellow-100",
     aprobada: "bg-green-100",
@@ -46,20 +44,9 @@ export default function Solicitudes() {
         </Link>
       </div>
 
-      <select
-        className="mb-6 rounded-full border-2 border-[#12372a] bg-white px-4 py-2"
-        value={filtro}
-        onChange={(e) => setFiltro(e.target.value)}
-      >
-        <option value="pendiente">Pendientes</option>
-        <option value="aprobada">Aprobadas</option>
-        <option value="rechazada">Rechazadas</option>
-        <option value="todas">Todas</option>
-      </select>
-
       <div className="overflow-x-auto rounded-3xl border-2 border-[#c4e6dc] bg-white p-5">
-        {visibles.length === 0 ? (
-          <p>No hay solicitudes en esta categoría.</p>
+        {items.length === 0 ? (
+          <p>No hay solicitudes registradas.</p>
         ) : (
           <table className="w-full text-left text-sm">
             <thead>
@@ -74,7 +61,7 @@ export default function Solicitudes() {
               </tr>
             </thead>
             <tbody>
-              {visibles.map((s) => (
+              {items.map((s) => (
                 <tr key={s.id} className="border-b border-[#e3f4e6] align-top">
                   <td className="p-2 font-bold">{s.mascotas?.nombre}</td>
                   <td className="p-2">{s.nombre}</td>
